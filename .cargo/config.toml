@@ -1,0 +1,4 @@
+# Builds the files in `bundle` (icons, sounds, names) into the DLL: on the
+# first start the mod puts them into mods\local-achievements\ by itself.
+[env]
+LOCAL_ACHIEVEMENTS_BUNDLE = { value = "bundle", relative = true }
