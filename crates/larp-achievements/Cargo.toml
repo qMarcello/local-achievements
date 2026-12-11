@@ -1,0 +1,25 @@
+[package]
+name = "larp-achievements"
+description = "Achievements kept on this PC: progress from the title's own reports, notices and a page of them, for VODKA's layer and for the Local Achievements mod."
+version.workspace = true
+authors = ["Kindeeer <https://github.com/Kindeeer>"]
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+larp-formats.workspace = true
+larp-opus.workspace = true
+tracing.workspace = true
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_System_SystemInformation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true
