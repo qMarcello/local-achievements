@@ -50,12 +50,23 @@ static BOARD_WINDOW: AtomicIsize = AtomicIsize::new(0);
 static LAST_INPUT: AtomicU8 = AtomicU8::new(0);
 const REPAINT_TOAST: u32 = wm::WM_APP + 1;
 const REPAINT_BOARD: u32 = wm::WM_APP + 2;
+/// From the keyboard hook: the page's key, the reveal key, a typed
+/// character (in `wparam`). The hook only posts these, so that it answers
+/// at once: Windows drops a hook that is slow, and the page's work
+/// (reading icons, painting) is not.
+const PAGE_KEY: u32 = wm::WM_APP + 3;
+const REVEAL_KEY: u32 = wm::WM_APP + 4;
+const TYPED: u32 = wm::WM_APP + 5;
 
 fn post(window: &AtomicIsize, message: u32) {
+    post_with(window, message, 0);
+}
+
+fn post_with(window: &AtomicIsize, message: u32, wparam: WPARAM) {
     let hwnd = window.load(Ordering::Relaxed);
     if hwnd != 0 {
         // SAFETY: a window of ours; a message without pointers.
-        unsafe { wm::PostMessageW(hwnd as HWND, message, 0, 0) };
+        unsafe { wm::PostMessageW(hwnd as HWND, message, wparam, 0) };
     }
 }
 
@@ -77,8 +88,14 @@ impl Host for Mod {
     fn file(&self, name: &str) -> Option<PathBuf> {
         Some(self.folder.join(name))
     }
+    fn default_position(&self) -> u8 {
+        1 // top, in the middle
+    }
     fn credit(&self) -> Option<String> {
-        Some(format!("Local Achievements {} · by Kindeeer", env!("CARGO_PKG_VERSION")))
+        Some(format!(
+            "Local Achievements {} · by Kindeeer",
+            env!("CARGO_PKG_VERSION")
+        ))
     }
     fn game_language(&self) -> Option<String> {
         // VODKA's and LarpCity's language setting, when the launcher sets one.
@@ -307,24 +324,38 @@ fn repaint_toast(hwnd: HWND) {
         3 => (right, bottom),
         _ => (right, y0),
     };
-    let x = x + slide;
-    if x >= w {
+    // The slide (0 shown, `FULL_SLIDE` gone): in from the right at the
+    // right, from above at the top middle, from below at the bottom middle.
+    const FULL_SLIDE: i64 = 1120;
+    let slide = i64::from(slide).min(FULL_SLIDE);
+    let off = |span: u32| (i64::from(span) * slide + FULL_SLIDE - 1) / FULL_SLIDE;
+    let (x, y) = (i64::from(x), i64::from(y));
+    let (x, y) = match anchor {
+        1 => (x, y - off(image.height + inset)),
+        2 => (x, y + off(image.height + inset)),
+        _ => (x + slide, y),
+    };
+    // What of it is inside the game.
+    let (x0, y0) = (x.max(0), y.max(0));
+    let x1 = (x + i64::from(image.width)).min(i64::from(w));
+    let y1 = (y + i64::from(image.height)).min(i64::from(h));
+    if x1 <= x0 || y1 <= y0 {
         return hide(hwnd);
     }
-    // What fits left of the game's right edge (a notice sliding in).
-    let shown_w = image.width.min(w - x);
-    let mut pixels = Vec::with_capacity((shown_w * image.height) as usize);
-    for row in 0..image.height {
-        for col in 0..shown_w {
+    let (shown_w, shown_h) = ((x1 - x0) as u32, (y1 - y0) as u32);
+    let (from_col, from_row) = ((x0 - x) as u32, (y0 - y) as u32);
+    let mut pixels = Vec::with_capacity((shown_w * shown_h) as usize);
+    for row in from_row..from_row + shown_h {
+        for col in from_col..from_col + shown_w {
             pixels.push(bgra(&image, (row * image.width + col) as usize));
         }
     }
     put(
         hwnd,
-        left + x as i32,
-        top + y as i32,
+        left + x0 as i32,
+        top + y0 as i32,
         shown_w,
-        image.height,
+        shown_h,
         &pixels,
     );
 }
@@ -419,13 +450,13 @@ unsafe extern "system" fn keyboard(code: i32, wparam: WPARAM, lparam: LPARAM) ->
         if page::page_key() == Some(vk) {
             if down && !was {
                 LAST_INPUT.store(1, Ordering::Relaxed);
-                page::page_key_pressed();
+                post(&BOARD_WINDOW, PAGE_KEY);
             }
             return 1;
         }
         if page::reveal_key() == Some(vk) && !(0x30..=0x5A).contains(&vk) {
             if down && !was {
-                page::reveal_key_pressed();
+                post(&BOARD_WINDOW, REVEAL_KEY);
             }
             return 1;
         }
@@ -434,9 +465,15 @@ unsafe extern "system" fn keyboard(code: i32, wparam: WPARAM, lparam: LPARAM) ->
         if page::board_open() && !alt_alone && !matches!(vk, 0x5B | 0x5C) {
             if down {
                 LAST_INPUT.store(1, Ordering::Relaxed);
-                if let Some(ch) = typed(k.vkCode, k.scanCode) {
-                    let board = BOARD_WINDOW.load(Ordering::Relaxed) as HWND;
-                    page::window_message(board, wm::WM_CHAR, ch as WPARAM, 0);
+                // Delete types nothing: it is sent as DEL (clears a
+                // selected search).
+                let ch = if vk == 0x2E {
+                    Some(0x7F)
+                } else {
+                    typed(k.vkCode, k.scanCode)
+                };
+                if let Some(ch) = ch {
+                    post_with(&BOARD_WINDOW, TYPED, ch as WPARAM);
                 }
             }
             return 1;
@@ -607,6 +644,18 @@ unsafe extern "system" fn board_proc(
             repaint_board(hwnd);
             return 0;
         }
+        PAGE_KEY => {
+            page::page_key_pressed();
+            return 0;
+        }
+        REVEAL_KEY => {
+            page::reveal_key_pressed();
+            return 0;
+        }
+        TYPED => {
+            page::window_message(hwnd, wm::WM_CHAR, wparam, 0);
+            return 0;
+        }
         wm::WM_TIMER => {
             tick();
             let now = (game_area().unwrap_or_default(), game_in_front());
@@ -682,14 +731,29 @@ pub fn run() {
         }
         TOAST_WINDOW.store(toast as isize, Ordering::Relaxed);
         BOARD_WINDOW.store(board as isize, Ordering::Relaxed);
-        // SAFETY: a hook procedure of this module and a timer on our window,
-        // run by this thread's message loop below.
-        unsafe {
-            let module =
-                windows_sys::Win32::System::LibraryLoader::GetModuleHandleW(std::ptr::null());
-            if wm::SetWindowsHookExW(wm::WH_KEYBOARD_LL, Some(keyboard), module, 0).is_null() {
-                tracing::warn!("the keyboard hook could not be set; the page's key will not work");
+        // The keyboard hook on a thread of its own that does nothing else,
+        // so that it always answers in time.
+        std::thread::spawn(|| {
+            // SAFETY: a hook procedure of this module, run by this thread's
+            // message loop below.
+            unsafe {
+                let module =
+                    windows_sys::Win32::System::LibraryLoader::GetModuleHandleW(std::ptr::null());
+                if wm::SetWindowsHookExW(wm::WH_KEYBOARD_LL, Some(keyboard), module, 0).is_null() {
+                    tracing::warn!(
+                        "the keyboard hook could not be set; the page's key will not work"
+                    );
+                    return;
+                }
+                let mut msg: wm::MSG = std::mem::zeroed();
+                while wm::GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {
+                    wm::DispatchMessageW(&msg);
+                }
             }
+        });
+        // SAFETY: a timer on our window, run by this thread's message loop
+        // below.
+        unsafe {
             wm::SetTimer(board, 1, 16, None);
             let mut msg: wm::MSG = std::mem::zeroed();
             while wm::GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {

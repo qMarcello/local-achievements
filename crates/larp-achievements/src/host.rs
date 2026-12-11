@@ -38,6 +38,11 @@ pub trait Host: Send + Sync {
     fn credit(&self) -> Option<String> {
         None
     }
+    /// Where notices show unless the settings say: 0 top right, 1 top
+    /// middle, 2 bottom middle, 3 bottom right.
+    fn default_position(&self) -> u8 {
+        0
+    }
     /// The key that shows the page unless the settings name another.
     fn default_key(&self) -> u8 {
         0x73 // F4
