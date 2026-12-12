@@ -175,8 +175,6 @@ cargo build --release -p local-achievements
 
 The DLL is `target\release\local_achievements.dll`. GitHub Actions builds it on every push.
 
-The files in `bundle` (icons, sounds, names) are built into the DLL. For a build without them, as in the release zip, set `LOCAL_ACHIEVEMENTS_BUNDLE` to an empty folder.
-
 ## Credits
 
 - **Kindeeer**: this mod, the achievements code (also proposed to VODKA as [skuza-oss/vodka#501](https://github.com/skuza-oss/vodka/pull/501)).
@@ -186,7 +184,6 @@ The files in `bundle` (icons, sounds, names) are built into the DLL. For a build
 - [libopus](https://opus-codec.org) by Xiph.Org and others (BSD-3-Clause, `third-party/opus-1.5.2/COPYING`).
 - The two built-in sounds were synthesised for this mod (no samples).
 
-The 2.0.0 release zip comes without game icons or console sounds. The pictures in `assets/portwatch` show it with icons added by the user; that artwork belongs to Rockstar Games.
 Not affiliated with Rockstar Games, Take-Two, Microsoft or Sony.
 
 ## Licence
