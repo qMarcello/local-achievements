@@ -29,6 +29,9 @@ pub enum LastInput {
 }
 
 /// The program around the achievements.
+/// `Host::slide_toast`'s notice wholly out of sight.
+pub const SLIDE_GONE: u32 = 4096;
+
 pub trait Host: Send + Sync {
     /// The program's name, for the settings' file ("VODKA").
     fn name(&self) -> &str {
@@ -77,8 +80,12 @@ pub trait Host: Send + Sync {
     fn set_toast_anchor(&self, anchor: u8);
     /// Shows (or repaints) the notice.
     fn show_toast(&self, painter: Painter);
-    /// Moves the notice this many pixels (at 8 per output pixel) off its place.
-    fn slide_toast(&self, pixels: u32);
+    /// Moves the notice off its place: 0 shown, `SLIDE_GONE` out of sight.
+    fn slide_toast(&self, off: u32);
+    /// Waits until the next frame of the notice is worth painting.
+    fn wait_frame(&self) {
+        std::thread::sleep(std::time::Duration::from_millis(16));
+    }
     fn hide_toast(&self);
     /// Shows (or repaints) the page.
     fn show_board(&self, painter: Painter);

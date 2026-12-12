@@ -8,9 +8,21 @@ A mod: one `local_achievements.dll` in the `mods` folder.
 **Made by [Kindeeer](https://github.com/Kindeeer).** GPL-3.0-or-later.
 
 - **Unlock notices** with a sound: a platinum one, and a count when several land at once.
-- **The list on F7** (or the Xbox / PS button): unlocked and locked, progress bars, points, percent, dates, tabs and search.
+- **Notice styles:** Original, Xbox style (a round badge in a pill), PlayStation style (a cup coloured bronze, silver or gold by the points), Minimal and Glass (with a progress ring), and Custom: in its editor (Y / Triangle, or the Edit button) you pick the layout, the accent, the background, an effect (see-through or a glow) and whether the list takes the colours too. The mod's own drawings: no logos or console artwork.
+- **The list on F7** (or the Xbox / PS button): unlocked and locked, progress bars, points, percent, dates, tabs and search (click it or just type; Ctrl+A selects all).
+- **Settings in the game** (the gear: click it, press X / Square, or go up to it with the d-pad):
+  - the key to open the list, alone or with Ctrl / Shift / Alt (such as Ctrl+Shift+A);
+  - the Xbox / PS button or 2-3 pad buttons held together (such as LB+RB+Down); a Default button puts either back;
+  - where notices show (the four corners, or the middle at the top or the bottom), with a sketch of the screen;
+  - their style, with a sample in the settings; their seconds; their sound and its volume;
+  - the language (the game's, Windows', or one you pick);
+  - a copy of your progress, and putting the last copy back (press twice).
+- **The game does not get the pad or keys while the list is open**, so you do not drive or shoot while you scroll.
+- **Copies of your progress** are made at each start when it changed (`achievements.backup-<date>.txt`, the last 10 kept).
+- **Looks of your own:** `themes\<name>.ini` sets the list's and the notices' colours (`themes\example-dusk.ini` shows how); pick it in the gear. Each built-in style also colours the list.
 - **Pads:** Xbox, DualSense, DualShock 4 (USB and Bluetooth); the prompts follow the pad you use. Keyboard and mouse too.
-- **Polish and English**, picked from the game's language (or Windows').
+  On a pad: the d-pad or stick chooses, LB / RB (L1 / R1) the tabs and the gear after them, LT / RT (L2 / R2) the next or previous section.
+- **13 languages**, picked from the game's language (or Windows'): English, Polish, German, French, Italian, Spanish, Portuguese, Russian, Japanese, Korean, Chinese (Simplified and Traditional) and Turkish. Achievement names come in the languages they are publicly listed in (English, Polish, German, French, Italian, Spanish, Portuguese, Russian, Japanese); the others show the English names.
 - **No account, no network, no keys.** Nothing goes to Xbox Live or anywhere else.
   Game saves are never opened. Progress comes only from what the game itself reports.
 
@@ -37,8 +49,10 @@ Everything is in `mods\local-achievements\`:
 | File | What |
 |---|---|
 | `achievements.txt` | Your progress. |
-| `achievements.ini` | Settings: `language` (auto / en / pl), `key` (F7), popup position, seconds, sound, colour. Made on the first start. |
-| `achievements-names.txt` | Your own names and descriptions (`12=Name \| Description \| 20`). `achievements-names-en.txt` / `-pl.txt` for one language. |
+| `achievements.ini` | Settings (the custom style's are `custom_layout`, `custom_accent`, `custom_background`, `custom_effect`, `custom_list`): `language` (auto / windows / en / pl / de / fr / it / es / pt / ru / ja / ko / zh-hans / zh-hant / tr), `key` (F7, or Ctrl+Shift+A), `pad_button` (on / off / LB+RB+Down), `popup_position` (top-right / bottom-right / top-left / bottom-left / top / bottom), `popup_theme` (own / xbox / playstation / minimal / glass / custom, or a theme file's name), `popup_seconds`, `sound`, `volume` (10-100), `accent`, and the list's `list_scale` (70-130), `list_side` (middle / left / right) and `list_opacity` (50-100). Made on the first start; the gear writes it too. |
+| `achievements.backup-<date>.txt` | Copies of your progress. |
+| `themes\<name>.ini` | Looks of your own: `base` (a built-in style) and colours such as `accent`, `page`, `card`, `text`. |
+| `achievements-names.txt` | Your own names and descriptions (`12=Name \| Description \| 20`). `achievements-names-en.txt` / `-pl.txt` / `-de.txt` ... for one language. |
 | `achievements-icons\<number>.png` | Your own icons, if you want pictures in place of the trophy. |
 | `achievement.wav`, `achievement-platinum.wav` | Your own sounds, in place of the built-in ones. |
 | `local-achievements.log` | What the mod did. Send it with a bug report. |
@@ -51,9 +65,9 @@ If the emulator already has these achievements built in, the mod stands aside so
 
 ## Known limits
 
-- While the list is open, pad buttons also reach the game.
+- If the Xbox button opens the Xbox Game Bar as well, turn that off in Windows: Settings → Gaming → Game Bar → "Open Game Bar using this button on a controller".
 - Exclusive fullscreen may hide the overlay.
-- Tested on VODKA 0.5.5 with GTA VI 1.0.2.1.
+- Tested on VODKA 0.5.5 with GTA VI 1.0.2.1. VODKA 0.6.0 changes nothing the mod uses, but it is not tested on it yet.
 
 ## Build
 

@@ -13,6 +13,7 @@
 //! built in (VODKA with them), the mod stands aside.
 
 mod hook;
+mod input;
 mod overlay;
 mod ps;
 
@@ -146,6 +147,7 @@ fn start() {
             return;
         }
     }
+    input::hold(stub);
     ps::run();
     overlay::run();
 }

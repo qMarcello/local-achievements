@@ -370,6 +370,49 @@ impl Canvas {
         }
     }
 
+    /// A line `t` thick along the inside of the picture's edge, its corners
+    /// rounded by `r`, smoothed over a pixel.
+    pub(crate) fn outline(&mut self, r: f32, t: f32, rgb: Rgb) {
+        let (w, h) = (self.w, self.h);
+        let px = self.px();
+        for y in 0..h {
+            for x in 0..w {
+                let d = rounded_distance(
+                    0.0,
+                    0.0,
+                    w as f32,
+                    h as f32,
+                    r,
+                    x as f32 + 0.5,
+                    y as f32 + 0.5,
+                );
+                // Inside, within `t` of the edge.
+                let a = (d + t + 0.5).clamp(0.0, 1.0);
+                if a > 0.0 && d < 0.5 {
+                    Self::put(px, w, x, y, rgb, a);
+                }
+            }
+        }
+    }
+
+    /// `other` at `(x, y)`, only where `mask` (one per pixel) is set.
+    pub(crate) fn paste_masked(&mut self, x: f32, y: f32, other: &mut Canvas, mask: &[bool]) {
+        let (ow, oh) = (other.w as usize, other.h as usize);
+        let src = other.px().to_vec();
+        let (w, h) = (self.w as usize, self.h as usize);
+        let (x0, y0) = (x.round().max(0.0) as usize, y.round().max(0.0) as usize);
+        let dst = self.px();
+        for row in 0..oh.min(h.saturating_sub(y0)) {
+            for col in 0..ow.min(w.saturating_sub(x0)) {
+                if !mask.get(row * ow + col).copied().unwrap_or(false) {
+                    continue;
+                }
+                let (d, s) = (((y0 + row) * w + x0 + col) * 4, (row * ow + col) * 4);
+                dst[d..d + 4].copy_from_slice(&src[s..s + 4]);
+            }
+        }
+    }
+
     /// A line `t` thick with round ends.
     pub(crate) fn line(&mut self, (x0, y0): (f32, f32), (x1, y1): (f32, f32), t: f32, rgb: Rgb) {
         let r = t / 2.0;
