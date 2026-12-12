@@ -3,33 +3,59 @@
 ![Local Achievements](assets/banner.png)
 
 Achievements for **GTA VI on PC** (VODKA, LarpCity and other builds), kept on **your PC only**.
-A mod: one `local_achievements.dll` in the `mods` folder.
+One mod file: `local_achievements.dll` in the `mods` folder.
 
-**Made by [Kindeeer](https://github.com/Kindeeer).** GPL-3.0-or-later.
+**Made by [Kindeeer](https://github.com/Kindeeer).** GPL-3.0-or-later. **[Download](../../releases/latest)**
+
+[What's new](#whats-new-in-200) · [Install](#install) · [Controls](#controls) · [Settings](#settings) · [Languages](#languages) · [Files](#files) · [Known limits](#known-limits)
 
 - **Unlock notices** with a sound: a platinum one, and a count when several land at once.
-- **Notice styles:** Original, Xbox style (a round badge in a pill), PlayStation style (a cup coloured bronze, silver or gold by the points), Minimal and Glass (with a progress ring), and Custom: in its editor (Y / Triangle, or the Edit button) you pick the layout, the accent, the background, an effect (see-through or a glow) and whether the list takes the colours too. The mod's own drawings: no logos or console artwork.
-- **The list on F7** (or the Xbox / PS button): unlocked and locked, progress bars, points, percent, dates, tabs and search (click it or just type; Ctrl+A selects all).
-- **Settings in the game** (the gear: click it, press X / Square, or go up to it with the d-pad):
-  - the key to open the list, alone or with Ctrl / Shift / Alt (such as Ctrl+Shift+A);
-  - the Xbox / PS button or 2-3 pad buttons held together (such as LB+RB+Down); a Default button puts either back;
-  - where notices show (the four corners, or the middle at the top or the bottom), with a sketch of the screen;
-  - their style, with a sample in the settings; their seconds; their sound and its volume;
-  - the language (the game's, Windows', or one you pick);
-  - a copy of your progress, and putting the last copy back (press twice).
-- **The game does not get the pad or keys while the list is open**, so you do not drive or shoot while you scroll.
-- **Copies of your progress** are made at each start when it changed (`achievements.backup-<date>.txt`, the last 10 kept).
-- **Looks of your own:** `themes\<name>.ini` sets the list's and the notices' colours (`themes\example-dusk.ini` shows how); pick it in the gear. Each built-in style also colours the list.
-- **Pads:** Xbox, DualSense, DualShock 4 (USB and Bluetooth); the prompts follow the pad you use. Keyboard and mouse too.
-  On a pad: the d-pad or stick chooses, LB / RB (L1 / R1) the tabs and the gear after them, LT / RT (L2 / R2) the next or previous section.
-- **13 languages**, picked from the game's language (or Windows'): English, Polish, German, French, Italian, Spanish, Portuguese, Russian, Japanese, Korean, Chinese (Simplified and Traditional) and Turkish. Achievement names come in the languages they are publicly listed in (English, Polish, German, French, Italian, Spanish, Portuguese, Russian, Japanese); the others show the English names.
-- **No account, no network, no keys.** Nothing goes to Xbox Live or anywhere else.
-  Game saves are never opened. Progress comes only from what the game itself reports.
+- **The list on F7** (or the Xbox / PS button): unlocked and locked, progress bars, points, percent, dates, tabs and search.
+- **6 notice styles** that colour the list too, one of them your own.
+- **Pads, keyboard and mouse**: the button prompts follow what you use.
+- **13 languages.**
+- **No account, no network, no keys.** Nothing goes to Xbox Live or anywhere else. Game saves are never opened: progress comes only from what the game itself reports.
+
+## What's new in 2.0.0
+
+- **Settings in the game**, behind the gear. No file to edit.
+- **Notice styles**: Original, Xbox style, PlayStation style, Minimal, Glass, and Custom with its own editor.
+- **The game does not get your pad or keys while the list is open.** In 1.0.0 the pad still reached the game.
+- **13 languages**, up from 2.
+- **Smooth notices**, however busy the game keeps the processor.
+- **Your own keys**: combinations such as Ctrl+Shift+A, and pad buttons held together such as LB+RB+Down.
+- **Six places for the notices**, and their time and volume.
+- **Copies of your progress**, made by themselves and on request, and put back with two presses.
+- **Pads**: L1 / R1 reach the gear, L2 / R2 jump between sections, and every button shows when you press it.
+
+Coming from 1.0.0: replace `mods\local_achievements.dll`. Your progress and settings stay.
+
+## Notice styles
+
+![Notice styles](assets/gallery-5-notices.png)
+
+| Style | What it looks like |
+|---|---|
+| **Original** | A card with the name, the points and a bar of how many you have. |
+| **Xbox style** | A dark pill with a round badge. |
+| **PlayStation style** | A compact banner with a bronze, silver or gold cup, by the points. |
+| **Minimal** | Two lines of text beside a thin bar. |
+| **Glass** | A tinted card with a progress ring. |
+| **Custom** | Yours: the layout, 10 accent colours, 6 backgrounds, see-through or a glow. |
+
+Each style also has its colours for the list:
+
+![The list in each style](assets/gallery-6-looks.png)
+
+The styles are the mod's own drawings: no logos or console artwork.
+
+## Pictures
 
 | | |
 |---|---|
-| ![List](assets/gallery-1-list.png) | ![Pad](assets/gallery-2-pad.png) |
-| ![Search](assets/gallery-3-search.png) | ![Notices](assets/gallery-5-notices.png) |
+| ![The list](assets/gallery-1-list.png) | ![Pads](assets/gallery-2-pad.png) |
+| ![Settings](assets/gallery-7-settings.png) | ![Custom style](assets/gallery-8-custom.png) |
+| ![Search](assets/gallery-3-search.png) | ![On-screen keyboard](assets/gallery-4-keyboard.png) |
 
 ## Install
 
@@ -42,6 +68,58 @@ Play in **borderless window** mode: the overlay is a window over the game and ma
 
 To turn it off, delete `mods\local_achievements.dll`.
 
+## Controls
+
+| | Keyboard and mouse | Xbox | PlayStation |
+|---|---|---|---|
+| Open or close the list | F7 | Xbox button | PS button |
+| Choose | arrows, mouse | d-pad, stick | d-pad, stick |
+| Tabs, and the gear after them | Tab | LB / RB | L1 / R1 |
+| Scroll a page, or the next section | PgUp / PgDn | LT / RT | L2 / R2 |
+| Search | type, or click | Y | Triangle |
+| Settings | the gear | X | Square |
+| Back | Esc | B | Circle |
+
+Works with Xbox pads, DualSense and DualShock 4, over USB and Bluetooth. The key and the pad button that open the list can be changed.
+
+## Settings
+
+Open the list and choose the gear:
+
+- **Open with a key**: a key alone, or with Ctrl, Shift or Alt.
+- **Open with the pad**: the Xbox / PS button, or 2-3 buttons held together. A Default button puts either back.
+- **Where notices show**: the four corners, or the middle at the top or the bottom.
+- **Notice style**, with a sample. On Custom, Y / Triangle or the Edit button opens its editor.
+- **How long notices stay**, and their **sound** and volume.
+- **Language**: the game's, Windows', or one you pick.
+- **Back up** your progress, and **restore** the last copy.
+
+A few more are only in `achievements.ini`: the list's size (`list_scale`), side (`list_side`) and opacity (`list_opacity`).
+
+## Languages
+
+![Languages](assets/gallery-9-languages.png)
+
+Picked from the game's language, from Windows', or by you in the settings.
+
+| Language | `language =` | Menus | Achievement names |
+|---|---|:---:|:---:|
+| English | `en` | ✅ | ✅ |
+| Polski (Polish) | `pl` | ✅ | ✅ |
+| Deutsch (German) | `de` | ✅ | ✅ |
+| Français (French) | `fr` | ✅ | ✅ |
+| Italiano (Italian) | `it` | ✅ | ✅ |
+| Español (Spanish) | `es` | ✅ | ✅ |
+| Português (Portuguese) | `pt` | ✅ | ✅ |
+| Русский (Russian) | `ru` | ✅ | ✅ |
+| 日本語 (Japanese) | `ja` | ✅ | ✅ |
+| 한국어 (Korean) | `ko` | ✅ | in English |
+| 简体中文 (Simplified Chinese) | `zh-hans` | ✅ | in English |
+| 繁體中文 (Traditional Chinese) | `zh-hant` | ✅ | in English |
+| Türkçe (Turkish) | `tr` | ✅ | in English |
+
+Something sounds wrong in your language? Open an issue.
+
 ## Files
 
 Everything is in `mods\local-achievements\`:
@@ -49,13 +127,31 @@ Everything is in `mods\local-achievements\`:
 | File | What |
 |---|---|
 | `achievements.txt` | Your progress. |
-| `achievements.ini` | Settings (the custom style's are `custom_layout`, `custom_accent`, `custom_background`, `custom_effect`, `custom_list`): `language` (auto / windows / en / pl / de / fr / it / es / pt / ru / ja / ko / zh-hans / zh-hant / tr), `key` (F7, or Ctrl+Shift+A), `pad_button` (on / off / LB+RB+Down), `popup_position` (top-right / bottom-right / top-left / bottom-left / top / bottom), `popup_theme` (own / xbox / playstation / minimal / glass / custom, or a theme file's name), `popup_seconds`, `sound`, `volume` (10-100), `accent`, and the list's `list_scale` (70-130), `list_side` (middle / left / right) and `list_opacity` (50-100). Made on the first start; the gear writes it too. |
-| `achievements.backup-<date>.txt` | Copies of your progress. |
-| `themes\<name>.ini` | Looks of your own: `base` (a built-in style) and colours such as `accent`, `page`, `card`, `text`. |
+| `achievements.backup-<date>.txt` | Copies of your progress, made at each start when it changed. The last 10 are kept. |
+| `achievements.ini` | Settings. The gear writes it; every line is explained in it. |
+| `themes\<name>.ini` | Looks of your own: `base` (a built-in style) and colours such as `accent`, `page`, `card`, `text`. `themes\example-dusk.ini` shows how. |
 | `achievements-names.txt` | Your own names and descriptions (`12=Name \| Description \| 20`). `achievements-names-en.txt` / `-pl.txt` / `-de.txt` ... for one language. |
 | `achievements-icons\<number>.png` | Your own icons, if you want pictures in place of the trophy. |
 | `achievement.wav`, `achievement-platinum.wav` | Your own sounds, in place of the built-in ones. |
 | `local-achievements.log` | What the mod did. Send it with a bug report. |
+
+<details>
+<summary>Every setting in <code>achievements.ini</code></summary>
+
+| Setting | Values |
+|---|---|
+| `language` | `auto` (the game's), `windows`, or a code from the table above |
+| `key` | `F7`, or a combination such as `Ctrl+Shift+A` |
+| `pad_button` | `on`, `off`, or buttons such as `LB+RB+Down` |
+| `popup`, `sound` | `on`, `off` |
+| `popup_position` | `top-right`, `top-left`, `bottom-right`, `bottom-left`, `top`, `bottom` |
+| `popup_theme` | `own`, `xbox`, `playstation`, `minimal`, `glass`, `custom`, or a theme file's name |
+| `popup_seconds`, `volume` | seconds, and 10-100 |
+| `accent` | a colour such as `#6BBF3A` |
+| `custom_layout`, `custom_accent`, `custom_background`, `custom_effect`, `custom_list` | the Custom style, as its editor sets it |
+| `list_scale`, `list_side`, `list_opacity` | 70-130, `middle` / `left` / `right`, 50-100 |
+
+</details>
 
 ## How it works
 
@@ -67,7 +163,7 @@ If the emulator already has these achievements built in, the mod stands aside so
 
 - If the Xbox button opens the Xbox Game Bar as well, turn that off in Windows: Settings → Gaming → Game Bar → "Open Game Bar using this button on a controller".
 - Exclusive fullscreen may hide the overlay.
-- Tested on VODKA 0.5.5 with GTA VI 1.0.2.1. VODKA 0.6.0 changes nothing the mod uses, but it is not tested on it yet.
+- Tested on VODKA 0.5.5 with GTA VI 1.0.2.1. Not tested on VODKA 0.6.0 yet.
 
 ## Build
 
@@ -79,6 +175,8 @@ cargo build --release -p local-achievements
 
 The DLL is `target\release\local_achievements.dll`. GitHub Actions builds it on every push.
 
+The files in `bundle` (icons, sounds, names) are built into the DLL. For a build without them, as in the release zip, set `LOCAL_ACHIEVEMENTS_BUNDLE` to an empty folder.
+
 ## Credits
 
 - **Kindeeer**: this mod, the achievements code (also proposed to VODKA as [skuza-oss/vodka#501](https://github.com/skuza-oss/vodka/pull/501)).
@@ -86,9 +184,10 @@ The DLL is `target\release\local_achievements.dll`. GitHub Actions builds it on 
 - LarpCity [#3313](https://git.larpcity.xyz/larpcity/larp/pulls/3313) by **zorde23**: reading the progress from the game's report.
 - LarpCity [#4686](https://git.larpcity.xyz/larpcity/larp/pulls/4686) by **Lucy (Amzi-01)**: the notice, list and chime design.
 - [libopus](https://opus-codec.org) by Xiph.Org and others (BSD-3-Clause, `third-party/opus-1.5.2/COPYING`).
-- The two sounds were synthesised for this mod (no samples).
+- The two built-in sounds were synthesised for this mod (no samples).
 
-No game files, icons or console sounds are in this repository.
+The 2.0.0 release zip comes without game icons or console sounds. The pictures in `assets/portwatch` show it with icons added by the user; that artwork belongs to Rockstar Games.
+Not affiliated with Rockstar Games, Take-Two, Microsoft or Sony.
 
 ## Licence
 

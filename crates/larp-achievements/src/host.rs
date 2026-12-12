@@ -28,10 +28,10 @@ pub enum LastInput {
     PlayStationPad,
 }
 
-/// The program around the achievements.
 /// `Host::slide_toast`'s notice wholly out of sight.
 pub const SLIDE_GONE: u32 = 4096;
 
+/// The program around the achievements.
 pub trait Host: Send + Sync {
     /// The program's name, for the settings' file ("VODKA").
     fn name(&self) -> &str {

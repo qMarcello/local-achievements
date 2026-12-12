@@ -1,7 +1,7 @@
 [package]
 name = "local-achievements"
 description = "Local Achievements: a mod (mods\\local_achievements.dll) for VODKA, LarpCity and other builds that keeps the title's achievement progress on this PC and shows it (notices, a page on F7). By Kindeeer."
-version = "1.0.0"
+version = "2.0.0"
 authors = ["Kindeeer <https://github.com/Kindeeer>"]
 edition.workspace = true
 rust-version.workspace = true

@@ -9956,6 +9956,37 @@ mod tests {
                 }
             }
         }
+        // The maker's line at the page's bottom right, if given.
+        struct Credited(String);
+        impl Host for Credited {
+            fn title_id(&self) -> u32 {
+                0
+            }
+            fn file(&self, _: &str) -> Option<PathBuf> {
+                None
+            }
+            fn credit(&self) -> Option<String> {
+                Some(self.0.clone())
+            }
+            fn key(&self, name: &str) -> Option<u8> {
+                keys::key(name)
+            }
+            fn key_name(&self, vk: u8) -> String {
+                keys::key_name(vk)
+            }
+            fn last_input(&self) -> Option<LastInput> {
+                None
+            }
+            fn set_toast_anchor(&self, _: u8) {}
+            fn show_toast(&self, _: Painter) {}
+            fn slide_toast(&self, _: u32) {}
+            fn hide_toast(&self) {}
+            fn show_board(&self, _: Painter) {}
+            fn hide_board(&self) {}
+        }
+        if let Ok(credit) = std::env::var("VODKA_ACHIEVEMENTS_PREVIEW_CREDIT") {
+            set_host(Box::leak(Box::new(Credited(credit))));
+        }
         let dir = std::path::PathBuf::from(dir);
         std::fs::write(dir.join("chime.wav"), chime()).unwrap();
         fn png(path: &std::path::Path, w: u32, h: u32, rgb: &[[u8; 3]]) {
@@ -10039,20 +10070,25 @@ mod tests {
             None => (names, config),
         };
         let (w, h) = (2560, 1440);
+        // Which achievement the notice is for, if given.
+        let one: u32 = std::env::var("VODKA_ACHIEVEMENTS_PREVIEW_ONE")
+            .ok()
+            .and_then(|id| id.parse().ok())
+            .unwrap_or(1);
         let notices = [
             (
                 "notice-one",
                 NoticeData {
-                    notice: Notice::One(1),
+                    notice: Notice::One(one),
                     config: config.clone(),
-                    done: 2,
-                    entry: names.get(&1).cloned(),
+                    done: if one == 1 { 2 } else { 12 },
+                    entry: names.get(&one).cloned(),
                     icon: std::env::var_os("VODKA_ACHIEVEMENTS_PREVIEW_FROM").and_then(|from| {
                         icons_in(
                             &std::path::PathBuf::from(from).join(ICONS_DIR),
-                            std::iter::once(1),
+                            std::iter::once(one),
                         )
-                        .remove(&1)
+                        .remove(&one)
                     }),
                     platinum: false,
                 },
@@ -10297,6 +10333,67 @@ mod tests {
                 &shown(&image),
             );
         }
+        // The page in each look, and in two of the custom style's.
+        let pink = Config {
+            custom: true,
+            theme: NoticeTheme::Glass,
+            custom_layout: NoticeTheme::Glass,
+            custom_accent: [0xff, 0x5c, 0xa8],
+            custom_background: 3,
+            custom_effect: 2,
+            ..config.clone()
+        };
+        let orange = Config {
+            theme: NoticeTheme::Own,
+            custom_layout: NoticeTheme::Own,
+            custom_accent: [0xff, 0x9d, 0x3c],
+            custom_background: 2,
+            custom_effect: 0,
+            ..pink.clone()
+        };
+        let looks = NoticeTheme::ALL
+            .map(|theme| {
+                let config = Config {
+                    theme,
+                    ..config.clone()
+                };
+                (theme.short(), config)
+            })
+            .into_iter()
+            .chain([("pink", pink), ("orange", orange)]);
+        for (name, config) in looks {
+            let data = data_for(
+                &got,
+                &config,
+                &names,
+                Hidden::Folded,
+                1,
+                Device::Xbox,
+                icons.clone(),
+            );
+            let image = paint_board(&data, w, h).unwrap();
+            png(
+                &dir.join(format!("page-look-{name}.png")),
+                image.width,
+                image.height,
+                &shown(&image),
+            );
+            let notice = NoticeData {
+                notice: Notice::One(one),
+                done: 12,
+                entry: names.get(&one).cloned(),
+                icon: icons.get(&one).cloned(),
+                platinum: false,
+                config,
+            };
+            let image = paint_notice(&notice, w, h).unwrap();
+            png(
+                &dir.join(format!("notice-look-{name}.png")),
+                image.width,
+                image.height,
+                &shown(&image),
+            );
+        }
         // Each language: its page, its settings and a notice, with its
         // built-in names.
         for lang in Lang::ALL {
@@ -10307,11 +10404,11 @@ mod tests {
                 ..config.clone()
             };
             let notice = NoticeData {
-                notice: Notice::One(2),
+                notice: Notice::One(one),
                 config: config.clone(),
-                done: 3,
-                entry: names.get(&2).cloned(),
-                icon: None,
+                done: 12,
+                entry: names.get(&one).cloned(),
+                icon: icons.get(&one).cloned(),
                 platinum: false,
             };
             let image = paint_notice(&notice, w, h).unwrap();
