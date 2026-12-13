@@ -64,6 +64,16 @@ The styles are the mod's own drawings: no logos or console artwork.
    (where `vodka.exe` is), so that you have `mods\local_achievements.dll`.
 3. Start the game. Press **F7**.
 
+### Achievement Watcher Next
+
+The mod also writes AW Next's Xbox 360 recompilation save to
+`SaveData\Achievements.json` in the game folder. In AW Next, add the game folder under
+**Settings → Folders** and enable **Xbox 360 Recomp** under **Settings → Consoles & ports**.
+The file includes the achievement IDs, names, descriptions, points and unlock state.
+AW Next reads it when it scans the folder; refresh its library after installing the mod.
+Unlocks are exported as they happen. To use AW Next for notices without showing a second
+notice from the mod, set `popup=off` in `mods\local-achievements\achievements.ini`.
+
 Play in **borderless window** mode: the overlay is a window over the game and may not show in exclusive fullscreen.
 
 To turn it off, delete `mods\local_achievements.dll`.
@@ -153,11 +163,14 @@ Everything is in `mods\local-achievements\`:
 
 </details>
 
+For Achievement Watcher Next, the mod also writes `SaveData\Achievements.json` in the game folder. That file uses AW Next's Xbox 360 recompilation format and is updated as progress changes.
+
 ## How it works
 
 At start the mod looks in the game's code for the routine that sends the game's achievement reports (by its bytes, not a fixed address,
 so it can work on other game versions), and reads the reports there before they go on. If it is not found, the mod does nothing and says so in its log.
 If the emulator already has these achievements built in, the mod stands aside so nothing shows twice.
+For Achievement Watcher Next, the mod exports its list and unlocks as `SaveData\Achievements.json`, the format AW Next reads for Xbox 360 recompilations. This stays local; the mod does not sign in to Xbox or send unlocks to an account.
 
 ## Known limits
 

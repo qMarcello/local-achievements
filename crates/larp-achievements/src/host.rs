@@ -55,6 +55,11 @@ pub trait Host: Send + Sync {
     /// Where a file of the achievements' named `name` lives; `None` while
     /// that is not known.
     fn file(&self, name: &str) -> Option<PathBuf>;
+    /// Where the AW Next Xbox 360 recompilation save is written.
+    /// Hosts which do not target AW Next leave this unset.
+    fn aw_next_file(&self) -> Option<PathBuf> {
+        None
+    }
     /// The language the game is told to use, if the program sets one.
     fn game_language(&self) -> Option<String> {
         None

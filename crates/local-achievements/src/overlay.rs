@@ -92,6 +92,17 @@ impl Host for Mod {
     fn file(&self, name: &str) -> Option<PathBuf> {
         Some(self.folder.join(name))
     }
+    fn aw_next_file(&self) -> Option<PathBuf> {
+        // AW Next's Xbox 360 recompilation reader finds this save beneath
+        // the game folder when it is added under Settings > Folders.
+        Some(
+            self.folder
+                .parent()?
+                .parent()?
+                .join("SaveData")
+                .join("achievements.json"),
+        )
+    }
     fn default_position(&self) -> u8 {
         1 // top, in the middle
     }

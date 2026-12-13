@@ -106,6 +106,7 @@ fn start() {
     unpack(&folder);
     static MOD: std::sync::OnceLock<overlay::Mod> = std::sync::OnceLock::new();
     larp_achievements::set_host(MOD.get_or_init(|| overlay::Mod { folder }));
+    larp_achievements::publish_for_achievement_watcher_next();
     // The title is mapped after the mods load: look for it for a while.
     let since = Instant::now();
     let stub = loop {

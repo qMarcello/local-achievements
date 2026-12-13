@@ -664,6 +664,8 @@ fn restore_newest() -> bool {
     state.kept = Some(restored);
     state.frozen = false;
     tracing::info!(from = %newest.display(), "achievements: progress restored");
+    drop(state);
+    publish_for_achievement_watcher_next();
     true
 }
 
@@ -678,6 +680,72 @@ fn now() -> u64 {
 /// in the current directory).
 fn path_of(name: &str) -> Option<PathBuf> {
     host().file(name)
+}
+
+/// A JSON string for AW Next's Xbox 360 recompilation save format.
+fn json_string(value: &str) -> String {
+    let mut out = String::with_capacity(value.len() + 2);
+    out.push('"');
+    for c in value.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if c < ' ' => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// Writes the complete achievement list and unlock state in AW Next's
+/// Xbox 360 recompilation format (`SaveData\\Achievements.json`).
+pub fn publish_for_achievement_watcher_next() {
+    let Some(path) = host().aw_next_file() else {
+        return;
+    };
+    let (progress, frozen) = {
+        let mut state = STATE.lock().unwrap_or_else(PoisonError::into_inner);
+        let progress = loaded(&mut state).clone();
+        (progress, state.frozen)
+    };
+    if frozen {
+        tracing::warn!("achievements: AW Next export skipped because progress could not be read safely");
+        return;
+    }
+
+    let entries = names();
+    if entries.is_empty() {
+        tracing::warn!("achievements: AW Next export skipped because the achievement list is empty");
+        return;
+    }
+    let mut out = String::from("{\n  \"achievements\": [\n");
+    for (index, (id, entry)) in entries.iter().enumerate() {
+        if index > 0 {
+            out.push_str(",\n");
+        }
+        let name = if entry.name.is_empty() {
+            format!("Achievement {id}")
+        } else {
+            entry.name.clone()
+        };
+        let unlocked = progress.get(id).is_some_and(|got| got.unlocked());
+        out.push_str(&format!(
+            "    {{\"id\": {id}, \"name\": {}, \"description\": {}, \"gamerscore\": {}, \"unlocked\": {unlocked}}}",
+            json_string(&name),
+            json_string(&entry.detail),
+            entry.points.unwrap_or(0),
+        ));
+    }
+    out.push_str("\n  ]\n}\n");
+    if let Err(e) = write_whole(&path, &out) {
+        tracing::warn!(path = %path.display(), "achievements: could not export to AW Next: {e}");
+    } else {
+        tracing::info!(path = %path.display(), "achievements exported to AW Next");
+    }
 }
 
 /// What this run knows.
@@ -757,6 +825,9 @@ pub fn noted_update(body: &[u8]) {
         }
         raised
     };
+    if !raised.is_empty() {
+        publish_for_achievement_watcher_next();
+    }
     for r in raised {
         match r {
             Raised::Unlocked(id) => tracing::info!(id, "achievement unlocked"),
