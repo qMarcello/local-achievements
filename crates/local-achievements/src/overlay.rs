@@ -96,11 +96,13 @@ impl Host for Mod {
     }
     fn aw_next_file(&self) -> Option<PathBuf> {
         // AW Next's Xbox 360 recompilation reader finds this save beneath
-        // the game folder when it is added under Settings > Folders.
+        // the title-ID folder when Documents\Grand Theft Auto VI is watched.
+        let user_profile = std::env::var_os("USERPROFILE")?;
         Some(
-            self.folder
-                .parent()?
-                .parent()?
+            PathBuf::from(user_profile)
+                .join("OneDrive")
+                .join("Documents")
+                .join("Grand Theft Auto VI")
                 .join(format!("{GTA_VI_TITLE_ID:08X}"))
                 .join("SaveData")
                 .join("achievements.json"),
