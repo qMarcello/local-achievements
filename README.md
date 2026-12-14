@@ -67,7 +67,7 @@ The styles are the mod's own drawings: no logos or console artwork.
 ### Achievement Watcher Next
 
 The mod also writes AW Next's Xbox 360 recompilation save to
-`SaveData\Achievements.json` in the game folder. In AW Next, add the game folder under
+`7952987A\SaveData\Achievements.json` in the game folder. In AW Next, add the game folder under
 **Settings → Folders** and enable **Xbox 360 Recomp** under **Settings → Consoles & ports**.
 The file includes the achievement IDs, names, descriptions, points and unlock state.
 AW Next reads it when it scans the folder; refresh its library after installing the mod.
@@ -163,14 +163,14 @@ Everything is in `mods\local-achievements\`:
 
 </details>
 
-For Achievement Watcher Next, the mod also writes `SaveData\Achievements.json` in the game folder. That file uses AW Next's Xbox 360 recompilation format and is updated as progress changes.
+For Achievement Watcher Next, the mod also writes `<title ID>\SaveData\Achievements.json` in the game folder (`7952987A` for this title). That file uses AW Next's Xbox 360 recompilation format and is updated as progress changes.
 
 ## How it works
 
 At start the mod looks in the game's code for the routine that sends the game's achievement reports (by its bytes, not a fixed address,
 so it can work on other game versions), and reads the reports there before they go on. If it is not found, the mod does nothing and says so in its log.
 If the emulator already has these achievements built in, the mod stands aside so nothing shows twice.
-For Achievement Watcher Next, the mod exports its list and unlocks as `SaveData\Achievements.json`, the format AW Next reads for Xbox 360 recompilations. This stays local; the mod does not sign in to Xbox or send unlocks to an account.
+For Achievement Watcher Next, the mod exports its list and unlocks as `<title ID>\SaveData\Achievements.json`, the format AW Next reads for Xbox 360 recompilations. This stays local; the mod does not sign in to Xbox or send unlocks to an account.
 
 ## Known limits
 

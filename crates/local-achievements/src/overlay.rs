@@ -78,6 +78,8 @@ pub struct Mod {
     pub folder: PathBuf,
 }
 
+const GTA_VI_TITLE_ID: u32 = 0x7952_987A;
+
 impl Host for Mod {
     fn name(&self) -> &str {
         "Local Achievements"
@@ -87,7 +89,7 @@ impl Host for Mod {
     }
     fn title_id(&self) -> u32 {
         // The only title the mod knows the stub of.
-        0x7952_987A
+        GTA_VI_TITLE_ID
     }
     fn file(&self, name: &str) -> Option<PathBuf> {
         Some(self.folder.join(name))
@@ -99,6 +101,7 @@ impl Host for Mod {
             self.folder
                 .parent()?
                 .parent()?
+                .join(format!("{GTA_VI_TITLE_ID:08X}"))
                 .join("SaveData")
                 .join("achievements.json"),
         )
